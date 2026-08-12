@@ -18,6 +18,20 @@ const schema = z.object({
   JIRA_EMAIL: z.email().optional(),
   JIRA_API_TOKEN: z.string().min(1).optional(),
   JIRA_PROJECT_KEY: z.string().min(1).default("DOD"),
+
+  /**
+   * TEMPORARY ALIAS for JIRA_API_TOKEN.
+   *
+   * The Jira token was first added to Vercel under this name. Vercel marks it
+   * "sensitive", which makes the value unreadable via the API and blocks
+   * renaming ("You cannot change the key of a Sensitive Environment Variable"),
+   * so it cannot be migrated without re-entering the original token.
+   *
+   * Sensitive vars *are* injected at runtime, so reading it here keeps the
+   * deployment working. Remove this once the token is re-added as
+   * JIRA_API_TOKEN and `vercel env rm pmotraining2` has run.
+   */
+  pmotraining2: z.string().min(1).optional(),
 });
 
 const parsed = schema.safeParse(process.env);
@@ -28,4 +42,7 @@ if (!parsed.success) {
   );
 }
 
-export const env = parsed.data;
+export const env = {
+  ...parsed.data,
+  JIRA_API_TOKEN: parsed.data.JIRA_API_TOKEN ?? parsed.data.pmotraining2,
+};
