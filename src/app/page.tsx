@@ -1,5 +1,12 @@
+import Link from "next/link";
 import { Badge, Button, Card, SectionLabel, StatCard } from "@/components/ui";
-import { IconActivity, IconCheck, IconProjects, IconTraining } from "@/components/icons";
+import {
+  IconActivity,
+  IconCheck,
+  IconChevronRight,
+  IconProjects,
+  IconTraining,
+} from "@/components/icons";
 import { env } from "@/env";
 
 export default function HomePage() {
@@ -49,19 +56,13 @@ export default function HomePage() {
             </li>
           ))}
         </ul>
-        <div className="mt-5 flex gap-2">
-          <Button variant="primary" size="sm">
-            Primary
-          </Button>
-          <Button variant="secondary" size="sm">
-            Secondary
-          </Button>
-          <Button variant="outline" size="sm">
-            Outline
-          </Button>
-          <Button variant="soft" size="sm">
-            Soft
-          </Button>
+        <div className="mt-5">
+          <Link href="/epics">
+            <Button variant="primary" size="md">
+              View in-progress epics
+              <IconChevronRight className="size-4" />
+            </Button>
+          </Link>
         </div>
       </Card>
     </main>
