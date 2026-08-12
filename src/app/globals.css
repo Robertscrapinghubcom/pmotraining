@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fonts — Geist (variables attached in layout.tsx) */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+
+  /* Micro-label step (10px) so dense labels stay on-scale */
+  --text-2xs: 0.625rem;
+  --text-2xs--line-height: 0.875rem;
+
+  /* Brand — purple (primary.500 = #b02cce) */
+  --color-primary-50: #f7ecfb;  --color-primary-100: #efd4f6; --color-primary-200: #e2afee;
+  --color-primary-300: #dc64f7; --color-primary-400: #c53fdd; --color-primary-500: #b02cce;
+  --color-primary-600: #8f24a8; --color-primary-700: #68137a; --color-primary-800: #460d52;
+  --color-primary-900: #360a40; --color-primary-950: #2a0733;
+
+  /* Secondary — indigo/navy (secondary.500 = #181e5a) */
+  --color-secondary-50: #eeeff3;  --color-secondary-100: #dddff3; --color-secondary-200: #8c95ed;
+  --color-secondary-300: #3f4fed; --color-secondary-400: #31235f; --color-secondary-500: #181e5a;
+  --color-secondary-600: #13184c; --color-secondary-700: #131745; --color-secondary-800: #101339;
+  --color-secondary-900: #0b0d25; --color-secondary-950: #070917;
+
+  /* Neutral ramp — cool blue-grey, navy at the dark end */
+  --color-neutral-0: #ffffff;   --color-neutral-50: #f3f4f5;  --color-neutral-100: #eceef0;
+  --color-neutral-200: #d9e4e8; --color-neutral-300: #c1d0d7; --color-neutral-400: #9badb5;
+  --color-neutral-500: #667d87; --color-neutral-600: #4e6a76; --color-neutral-700: #33525f;
+  --color-neutral-800: #181e5a; --color-neutral-900: #050c4d; --color-neutral-1000: #000000;
+
+  /* App-shell surfaces (bg → sections → secondary → cards) */
+  --color-surface-bg: #f3f4f5;        --color-surface-sections: #eef1f3;
+  --color-surface-secondary: #e2e8ec; --color-surface-cards: #ffffff;
+
+  /* Status ramps — use by MEANING. Fills use the 100 step; text/icons 600–700.
+     RAG data (green/amber/red) maps onto success/warning/error. */
+  --color-success-100: #d1f0e8; --color-success-200: #7accb8; --color-success-400: #40b397;
+  --color-success-500: #00b388; --color-success-600: #008a69; --color-success-700: #00694f;
+  --color-success-800: #003b2c;
+
+  --color-warning-100: #fff5e9; --color-warning-200: #fec47c; --color-warning-400: #fdb153;
+  --color-warning-500: #ff9e1b; --color-warning-600: #ff9e1b; --color-warning-700: #8a550f;
+  --color-warning-800: #402807;
+
+  --color-error-50: #fee7e7;  --color-error-100: #fccccd; --color-error-200: #f56668;
+  --color-error-400: #f13336; --color-error-500: #db0004; --color-error-600: #a10003;
+  --color-error-700: #660002; --color-error-800: #2e0001;
+
+  /* Radius — default md (6px): corners present but quiet */
+  --radius-sm: 2px; --radius-md: 6px; --radius-lg: 8px; --radius-xl: 12px; --radius-2xl: 16px;
+
+  /* Shadows — subtle; prefer borders + surface contrast first */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+html { color-scheme: light; }
+
+/* Canonical brand gradient — navy → purple (site header / brand surfaces) */
+:root { --gradient: linear-gradient(102deg, #131457 39.45%, #b02cce 108.24%); }
+.bg-brand-gradient { background-image: var(--gradient); }
+
+body {
+  background: var(--color-surface-bg);
+  color: var(--color-neutral-900);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Slim scrollbar for long scroll regions */
+.scroll-elegant { scrollbar-width: thin; scrollbar-color: var(--color-neutral-300) transparent; }
+.scroll-elegant::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-elegant::-webkit-scrollbar-track { background: transparent; }
+.scroll-elegant::-webkit-scrollbar-thumb { background: var(--color-neutral-300); border-radius: 9999px; }
+.scroll-elegant::-webkit-scrollbar-thumb:hover { background: var(--color-neutral-400); }
