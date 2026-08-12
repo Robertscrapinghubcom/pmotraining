@@ -91,6 +91,43 @@ Collapsible) go in their own `"use client"` files.
 - Page shell: `mx-auto max-w-5xl px-6`, a header row with an
   `h1 text-2xl font-bold tracking-tight text-secondary-500` + muted subtitle.
 
+## Jira integration
+
+`src/lib/jira.ts` is a `server-only` Jira Cloud REST client. Two gotchas worth
+knowing before touching it:
+
+- **Auth is HTTP Basic `email:apiToken`**, not a bearer token. Both halves are
+  required — the token alone gets a 401.
+- **Search is `/rest/api/3/search/jql`.** The older `/rest/api/3/search` was removed
+  by Atlassian in 2025, and pagination is by `nextPageToken`, not `startAt`.
+
+"In progress" means the **literal status** `In Progress`, not `statusCategory`.
+On the DOD board those differ: `Customer Feedback` and `Ready for DO` share the
+In Progress *category* but are not in progress for our purposes (27 epics by
+category vs 24 by status).
+
+### Config
+
+| Variable | Secret | Default |
+|---|---|---|
+| `JIRA_API_TOKEN` | yes | — (required) |
+| `JIRA_EMAIL` | no | — (required) |
+| `JIRA_SITE_URL` | no | `https://zyte.atlassian.net` |
+| `JIRA_PROJECT_KEY` | no | `DOD` |
+
+Jira vars are **optional in `src/env.ts` on purpose** — `next build` imports that
+module while prerendering, so a hard failure would break builds in environments
+with no credentials. `requireJiraConfig()` asserts them at call time instead and
+names whichever is missing.
+
+Local dev: put them in `.env.local` (gitignored). Deployments: `vercel env add`.
+
+### Surfaces
+
+- `src/app/epics/page.tsx` — `force-dynamic` server component, renders the table.
+- `src/app/api/jira/epics/route.ts` — `GET`, returns `{ count, epics }`.
+  **Currently unauthenticated** — see the security note in that file.
+
 ## Deferred from the house-style guide
 
 These are in the portal guide but not wired up here yet, because there's nothing for
